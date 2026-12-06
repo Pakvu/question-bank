@@ -192,4 +192,94 @@ function exportHTML(){const copy=document.documentElement.cloneNode(true);copy.q
 function validData(d){return d&&Array.isArray(d.questions)&&d.questions.every(q=>q&&typeof q.id==='string'&&typeof q.text==='string'&&typeof q.source==='string'&&['mc','multi','ox','short'].includes(q.type)&&Array.isArray(q.options)&&q.options.every(o=>typeof o.id==='string'&&typeof o.text==='string')&&(q.answer===null||typeof q.answer==='string')&&(!q.image||/^data:image\/(png|jpeg|webp);base64,/.test(q.image)))&&new Set(d.questions.map(q=>q.id)).size===d.questions.length}
 function backup(){$('#app').innerHTML=`<span class="eyebrow">학습 자료 보관</span><h1>내 문제은행 백업</h1><div class="layout"><section class="card stack"><h2>파일로 내보내기</h2><p class="muted">HTML은 문제은행을 실행하는 파일입니다. JSON 백업에는 수정 문항과 학습 기록이 모두 들어 있습니다.</p><button class="primary" onclick="exportHTML()">실행 HTML 내려받기</button><button onclick="download('dongbuka-backup.json',JSON.stringify({data,study},null,2),'application/json')">문항 + 학습 기록 JSON 백업</button><footer>저장은 기기·브라우저별로 구분됩니다. 다른 기기에서는 JSON 백업을 가져오세요.</footer></section><section class="card"><h2>백업 가져오기</h2><p class="muted">현재 자료와 학습 기록을 백업 내용으로 교체합니다.</p><label for="importfile">JSON 백업 선택</label><input type="file" id="importfile" accept=".json,application/json"></section></div>`;$('#importfile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let value=JSON.parse(await f.text());if(!validData(value.data)||!value.study?.history)throw Error('올바른 동북아 백업 파일이 아닙니다.');if(!confirm('현재 문항과 학습 기록을 이 백업으로 교체할까요?'))return;data={...value.data,version:initial.version,refs:initial.refs,coverage:value.data.coverage||initial.coverage};study={history:value.study.history,exam:null};selected=new Set(sources());save(true);go('home');toast('백업을 가져왔습니다.')}catch(e){toast('가져오기 실패: '+e.message)}}}
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));go('home');
-</script><script>(()=>{const bar=document.getElementById('subject-bar'),button=document.getElementById('subject-toggle'),menu=document.getElementById('subject-drawer');function close(){menu.hidden=true;button.setAttribute('aria-expanded','false')}button.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;button.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!bar.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();button.focus()}})})();</script></body></html>
+</script><script>(()=>{const bar=document.getElementById('subject-bar'),button=document.getElementById('subject-toggle'),menu=document.getElementById('subject-drawer');function close(){menu.hidden=true;button.setAttribute('aria-expanded','false')}button.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;button.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!bar.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();button.focus()}})})();</script><script id="voice-module">(function(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const css=document.createElement('style');
+css.textContent='#voice-widget{position:fixed;right:14px;bottom:14px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:8px;font:inherit}#voice-widget.show{display:flex}#voice-status{max-width:min(320px,calc(100vw - 28px));background:#fff;color:#2b2b2b;border:1px solid #d8d8d8;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}#voice-status.show{display:block}#voice-status small{display:block;color:#777;margin-top:4px}#voice-btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;background:#2b2b2b;color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}#voice-btn[aria-pressed="true"]{background:#d23a3a;animation:voicepulse 1.6s infinite}#voice-btn:disabled{background:#999;cursor:not-allowed;animation:none}@keyframes voicepulse{0%{box-shadow:0 0 0 0 rgba(210,58,58,.5)}70%{box-shadow:0 0 0 12px rgba(210,58,58,0)}100%{box-shadow:0 0 0 0 rgba(210,58,58,0)}}';
+document.head.appendChild(css);
+const box=document.createElement('div');box.id='voice-widget';
+box.innerHTML='<div id="voice-status" role="status" aria-live="polite"></div><button id="voice-btn" type="button" aria-pressed="false">🎤 음성 답안</button>';
+document.body.appendChild(box);
+const btn=box.querySelector('#voice-btn'),statusEl=box.querySelector('#voice-status');
+const HELP='말하는 법: “삼번”, “일번 삼번”(복수 선택), “맞다/아니다”(OX), “다음”, “이전”, “복습”, “지워”, “음성 종료”. 단답형은 답을 그대로 말하면 입력돼요.';
+let active=false,rec=null,hideTimer=null,restartTimer=null,wantRestart=false;
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+function say(main,sub,keep){clearTimeout(hideTimer);statusEl.innerHTML='';const d=document.createElement('div');d.textContent=main;statusEl.appendChild(d);if(sub){const s=document.createElement('small');s.textContent=sub;statusEl.appendChild(s)}statusEl.classList.add('show');if(!keep)hideTimer=setTimeout(()=>{if(!active)statusEl.classList.remove('show')},6000)}
+const NUM={'1':1,'일':1,'하나':1,'한':1,'첫':1,'2':2,'이':2,'둘':2,'두':2,'3':3,'삼':3,'셋':3,'세':3,'4':4,'사':4,'넷':4,'네':4,'5':5,'오':5,'다섯':5,'6':6,'육':6,'륙':6,'여섯':6,'7':7,'칠':7,'일곱':7,'8':8,'팔':8,'여덟':8,'9':9,'구':9,'아홉':9};
+const LET={'a':'a','에이':'a','b':'b','비':'b','c':'c','씨':'c','시':'c','d':'d','디':'d','e':'e','f':'f','에프':'f'};
+const OWORDS=['오','o','맞다','맞아','맞음','맞습니다','참','예','네','동그라미','오케이'],XWORDS=['엑스','x','아니다','아니','아니야','아니요','틀리다','틀림','거짓'];
+const clean=s=>String(s||'').toLowerCase().replace(/[.,!?。]/g,' ').replace(/\s+/g,' ').trim();
+const CMD=[[/^(다음|다음 문제|넘겨|넘어가|넥스트)$/,'next'],[/^(이전|이전 문제|뒤로|앞 문제)$/,'prev'],[/^(복습|복습 표시|복습하기|별표|별 표시)$/,'review'],[/^(지워|지우기|지워줘|삭제|답 지워)$/,'clear'],[/^(음성 종료|음성 끄기|마이크 꺼|마이크 끄기|음성 꺼)$/,'stop'],[/^(도움말|도움|명령어)$/,'help']];
+function optionButtons(){return [...document.querySelectorAll('button.option')]}
+function labelOf(b){const x=b.querySelector('b');return x?x.textContent.replace('.','').trim():''}
+function idOf(b){return b.dataset.choice||b.dataset.answer||''}
+function shortField(){return document.querySelector('#shortanswer, #short')}
+function isOX(bs){return bs.length===2&&bs.every(b=>/^[OX]$/.test(idOf(b)))}
+function tokens(u){const out=[];for(let t of u.split(' ')){t=t.replace(/^(정답은|정답|답은|답)/,'');t=t.replace(/(이요|이에요|예요|입니다|이야|요)$/,'');t=t.replace(/(번째|번|째)$/,'');if(t)out.push(t)}return out}
+function setField(el,text){if(el.disabled){say('이미 채점된 문제예요.');return}el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));say('입력: '+(text||'(비움)'),null)}
+function clickBtn(sel){const b=document.querySelector(sel);if(b&&!b.disabled){b.click();return true}return false}
+function findByText(txt){return [...document.querySelectorAll('button')].find(b=>!b.disabled&&b.textContent.trim().includes(txt))}
+function runCommand(cmd){
+ if(cmd==='next'){const b=document.getElementById('next')||findByText('다음 문제');if(b&&!b.disabled){b.click();window.scrollTo(0,0);say('다음 문제로 이동');return}say('마지막 문제예요. 제출은 화면의 버튼으로 눌러 주세요.');return}
+ if(cmd==='prev'){const b=document.getElementById('prev')||findByText('이전 문제');if(b&&!b.disabled){b.click();window.scrollTo(0,0);say('이전 문제로 이동');return}say('첫 문제예요.');return}
+ if(cmd==='review'){const b=document.querySelector('.review-toggle');if(b){b.click();const on=document.querySelector('.review-toggle')?.getAttribute('aria-pressed')==='true';say(on?'★ 복습 표시했어요.':'복습 표시를 해제했어요.');return}say('복습 버튼을 찾지 못했어요.');return}
+ if(cmd==='clear'){const f=shortField();if(f){setField(f,'');return}const sel=optionButtons().filter(b=>b.classList.contains('selected')&&!b.disabled);if(sel.length){sel.forEach(b=>b.click());say('선택을 지웠어요.');return}say('지울 답이 없어요.');return}
+ if(cmd==='stop'){stop();say('음성 답안을 껐어요.');return}
+ if(cmd==='help'){say('음성 명령',HELP);return}
+}
+function pick(bs,u){
+ const ox=isOX(bs),toks=tokens(u),upper=bs.some(b=>/^[A-Z]$/.test(labelOf(b)));
+ const picks=[];
+ for(const t of toks){
+  if(ox){const id=OWORDS.includes(t)?'O':XWORDS.includes(t)?'X':null;if(id){const b=bs.find(x=>idOf(x)===id);if(b)picks.push(b);continue}return null}
+  let b=null;
+  if(upper&&LET[t]){b=bs.find(x=>labelOf(x).toLowerCase()===LET[t])}
+  else if(NUM[t]){b=bs[NUM[t]-1]}
+  else if(LET[t]){b=bs.find(x=>labelOf(x).toLowerCase()===LET[t])}
+  if(!b)return null;picks.push(b)
+ }
+ return picks.length?picks:null;
+}
+function handle(alts){
+ const first=clean(alts[0]);if(!first)return;
+ for(const a of alts){const u=clean(a);for(const [re,cmd] of CMD){if(re.test(u)){runCommand(cmd);return}}}
+ const f=shortField();
+ if(f){
+  let txt=String(alts[0]).trim().replace(/^(정답은|답은|정답|답)\s*/,'').replace(/[.。]+$/,'');
+  const toks=clean(txt).split(' ').filter(Boolean);
+  if(toks.length>=2&&toks.every(t=>LET[t]||NUM[t])){const conv=toks.map(t=>LET[t]?LET[t].toUpperCase():String(NUM[t]));txt=conv.join(', ')}
+  setField(f,txt);return;
+ }
+ const bs=optionButtons();
+ if(!bs.length){say('지금은 답을 고를 수 있는 화면이 아니에요.');return}
+ for(const a of alts){
+  const picks=pick(bs,clean(a));if(!picks)continue;
+  if(picks.some(b=>b.disabled)){say('이미 채점된 문제예요.');return}
+  const multi=bs.some(b=>b.getAttribute('aria-pressed')!==null)&&!isOX(bs)&&document.body.textContent.includes('복수 선택');
+  if(multi){const want=[...new Set(picks)];const labels=want.map(b=>labelOf(b)||idOf(b));want.forEach(b=>{if(!b.classList.contains('selected'))b.click()});say('선택: '+labels.join(', ')+'번','“'+a.trim()+'”');return}
+  const b=picks[picks.length-1];const lab=isOX(bs)?idOf(b):(bs.indexOf(b)+1)+'번 ('+(labelOf(b)||'')+')';b.click();say('선택: '+lab,'“'+a.trim()+'”');return
+ }
+ say('못 알아들었어요: “'+first+'”','번호(“삼번”)나 “다음”, “복습”처럼 말해 보세요.');
+}
+function start(){
+ if(!SR)return;
+ try{rec=new SR()}catch(e){say('음성 인식을 시작하지 못했어요.');return}
+ rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(!r.isFinal){say('듣는 중… '+r[0].transcript,null,true);continue}const alts=[...r].map(x=>x.transcript);handle(alts);}};
+ rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stop();say('마이크 권한이 필요해요.','브라우저 주소창의 마이크 권한을 허용한 뒤 다시 눌러 주세요.');return}if(e.error==='audio-capture'){stop();say('마이크를 찾지 못했어요.');return}if(e.error==='network'){say('음성 인식 서버에 연결하지 못했어요.');return}};
+ rec.onend=()=>{if(active&&wantRestart){clearTimeout(restartTimer);restartTimer=setTimeout(()=>{if(active)try{rec.start()}catch(e){}},250)}};
+ active=true;wantRestart=true;btn.setAttribute('aria-pressed','true');btn.textContent='🎙 듣는 중 · 끄기';
+ try{rec.start();say('듣고 있어요. “삼번”, “다음”, “복습”처럼 말해 보세요.',null,true)}catch(e){}
+}
+function stop(){active=false;wantRestart=false;clearTimeout(restartTimer);try{rec&&rec.stop()}catch(e){}btn.setAttribute('aria-pressed','false');btn.textContent='🎤 음성 답안'}
+btn.addEventListener('click',()=>{if(!SR)return;active?(stop(),say('음성 답안을 껐어요.')):start()});
+if(!SR){btn.disabled=true;btn.textContent='🎤 음성 미지원';btn.title='이 브라우저는 음성 인식을 지원하지 않아요. 크롬을 사용해 주세요.'}
+else if(ios){btn.title='아이폰 사파리에서는 음성 인식이 불안정할 수 있어요.'}
+let t=null;
+function refresh(){const show=Boolean(document.querySelector('button.option, #shortanswer, #short'));box.classList.toggle('show',show);if(!show){if(active)stop();statusEl.classList.remove('show')}}
+new MutationObserver(()=>{clearTimeout(t);t=setTimeout(refresh,80)}).observe(document.body,{childList:true,subtree:true});
+refresh();
+window.__voice={handle,pick,tokens};
+})();
+</script>
+</body></html>
