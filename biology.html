@@ -404,27 +404,29 @@ tabs.forEach(b=>b.addEventListener('click',()=>{if(exam&&!exam.done&&!confirm('�
 </script><script id="voice-module">(function(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const css=document.createElement('style');
-css.textContent='#voice-widget{position:fixed;right:14px;bottom:14px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:8px;font:inherit}#voice-widget.show{display:flex}#voice-status{max-width:min(320px,calc(100vw - 28px));background:#fff;color:#2b2b2b;border:1px solid #d8d8d8;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}#voice-status.show{display:block}#voice-status small{display:block;color:#777;margin-top:4px}#voice-btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;background:#2b2b2b;color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}#voice-btn[aria-pressed="true"]{background:#d23a3a;animation:voicepulse 1.6s infinite}#voice-btn:disabled{background:#999;cursor:not-allowed;animation:none}@keyframes voicepulse{0%{box-shadow:0 0 0 0 rgba(210,58,58,.5)}70%{box-shadow:0 0 0 12px rgba(210,58,58,0)}100%{box-shadow:0 0 0 0 rgba(210,58,58,0)}}';
+css.textContent='#voice-widget{position:fixed;right:14px;bottom:14px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:8px;font:inherit}#voice-widget.show{display:flex}#voice-status{max-width:min(320px,calc(100vw - 28px));background:#fff;color:#2b2b2b;border:1px solid #d8d8d8;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}#voice-status.show{display:block}#voice-status small{display:block;color:#777;margin-top:4px}#voice-btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;background:#2b2b2b;color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.25)}#voice-btn[aria-pressed="true"]{background:#d23a3a;animation:voicepulse 1.6s infinite}#voice-btn:disabled{background:#999;cursor:not-allowed;animation:none}#voice-btn.inline{box-shadow:none;padding:10px 16px;font-size:14px;border-radius:10px;white-space:nowrap}.voice-actions{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}@keyframes voicepulse{0%{box-shadow:0 0 0 0 rgba(210,58,58,.5)}70%{box-shadow:0 0 0 12px rgba(210,58,58,0)}100%{box-shadow:0 0 0 0 rgba(210,58,58,0)}}';
 document.head.appendChild(css);
 const box=document.createElement('div');box.id='voice-widget';
 box.innerHTML='<div id="voice-status" role="status" aria-live="polite"></div><button id="voice-btn" type="button" aria-pressed="false">🎤 음성 답안</button>';
 document.body.appendChild(box);
 const btn=box.querySelector('#voice-btn'),statusEl=box.querySelector('#voice-status');
-const HELP='말하는 법: “삼번”, “일번 삼번”(복수 선택), “맞다/아니다”(OX), “다음”, “이전”, “복습”, “지워”, “음성 종료”. 단답형은 답을 그대로 말하면 입력돼요.';
+const HELP='말하는 법: “삼번”, “일번 삼번”(복수 선택), “맞다/아니다”(OX), “다음”, “이전”, “복습”, “지워”, “제출”(확인 한 번 더), “시험 나가기”(확인 한 번 더), “음성 종료”. 단답형은 답을 그대로 말하면 입력돼요.';
 let active=false,rec=null,hideTimer=null,restartTimer=null,wantRestart=false;
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
 function say(main,sub,keep){clearTimeout(hideTimer);statusEl.innerHTML='';const d=document.createElement('div');d.textContent=main;statusEl.appendChild(d);if(sub){const s=document.createElement('small');s.textContent=sub;statusEl.appendChild(s)}statusEl.classList.add('show');if(!keep)hideTimer=setTimeout(()=>{if(!active)statusEl.classList.remove('show')},6000)}
-const NUM={'1':1,'일':1,'하나':1,'한':1,'첫':1,'2':2,'이':2,'둘':2,'두':2,'3':3,'삼':3,'셋':3,'세':3,'4':4,'사':4,'넷':4,'네':4,'5':5,'오':5,'다섯':5,'6':6,'육':6,'륙':6,'여섯':6,'7':7,'칠':7,'일곱':7,'8':8,'팔':8,'여덟':8,'9':9,'구':9,'아홉':9};
+const NUM={'1':1,'일':1,'하나':1,'한':1,'첫':1,'2':2,'이':2,'이#':2,'둘':2,'두':2,'3':3,'삼':3,'셋':3,'세':3,'4':4,'사':4,'넷':4,'네':4,'5':5,'오':5,'다섯':5,'6':6,'육':6,'륙':6,'여섯':6,'7':7,'칠':7,'일곱':7,'8':8,'팔':8,'여덟':8,'9':9,'구':9,'아홉':9};
 const LET={'a':'a','에이':'a','b':'b','비':'b','c':'c','씨':'c','시':'c','d':'d','디':'d','e':'e','f':'f','에프':'f'};
 const OWORDS=['오','o','맞다','맞아','맞음','맞습니다','참','예','네','동그라미','오케이'],XWORDS=['엑스','x','아니다','아니','아니야','아니요','틀리다','틀림','거짓'];
 const clean=s=>String(s||'').toLowerCase().replace(/[.,!?。]/g,' ').replace(/\s+/g,' ').trim();
-const CMD=[[/^(다음|다음 문제|넘겨|넘어가|넥스트)$/,'next'],[/^(이전|이전 문제|뒤로|앞 문제)$/,'prev'],[/^(복습|복습 표시|복습하기|별표|별 표시)$/,'review'],[/^(지워|지우기|지워줘|삭제|답 지워)$/,'clear'],[/^(음성 종료|음성 끄기|마이크 꺼|마이크 끄기|음성 꺼)$/,'stop'],[/^(도움말|도움|명령어)$/,'help']];
+const CMD=[[/^(다음|다음 문제|넘겨|넘어가|넥스트)$/,'next'],[/^(이전|이전 문제|뒤로|앞 문제)$/,'prev'],[/^(복습|복습 표시|복습하기|별표|별 표시)$/,'review'],[/^(지워|지우기|지워줘|삭제|답 지워)$/,'clear'],[/^(음성 종료|음성 끄기|마이크 꺼|마이크 끄기|음성 꺼)$/,'stop'],[/^(도움말|도움|명령어)$/,'help'],[/^(제출|제출해|제출해줘|제출해 줘|채점|채점해|채점해줘|채점해 줘|전체 제출|답안 제출|제출 채점|제출하고 채점)$/,'submit'],[/^(시험 나가기|시험 나가|나가기|나가|시험 종료|나중에 이어하기|이어하기)$/,'exit']];
+const YES=/^(확인|네|예|응|그래|맞아|좋아|제출|채점|나가|나가기|해줘|해 줘|오케이|ok)$/;
+let pending=null;
 function optionButtons(){return [...document.querySelectorAll('button.option')]}
 function labelOf(b){const x=b.querySelector('b');return x?x.textContent.replace('.','').trim():''}
 function idOf(b){return b.dataset.choice||b.dataset.answer||''}
 function shortField(){return document.querySelector('#shortanswer, #short')}
 function isOX(bs){return bs.length===2&&bs.every(b=>/^[OX]$/.test(idOf(b)))}
-function tokens(u){const out=[];for(let t of u.split(' ')){t=t.replace(/^(정답은|정답|답은|답)/,'');t=t.replace(/(이요|이에요|예요|입니다|이야|요)$/,'');t=t.replace(/(번째|번|째)$/,'');if(t)out.push(t)}return out}
+function tokens(u){const out=[];for(let t of u.split(' ')){t=t.replace(/^(정답은|정답|답은|답)/,'');t=t.replace(/(이요|이에요|예요|입니다|이야|요)$/,'');const had=/(번째|번|째)$/.test(t);t=t.replace(/(번째|번|째)$/,'');if(had&&t==='이')t='이#';if(t)out.push(t)}return out}
 function setField(el,text){if(el.disabled){say('이미 채점된 문제예요.');return}el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));say('입력: '+(text||'(비움)'),null)}
 function clickBtn(sel){const b=document.querySelector(sel);if(b&&!b.disabled){b.click();return true}return false}
 function findByText(txt){return [...document.querySelectorAll('button')].find(b=>!b.disabled&&b.textContent.trim().includes(txt))}
@@ -433,6 +435,8 @@ function runCommand(cmd){
  if(cmd==='prev'){const b=document.getElementById('prev')||findByText('이전 문제');if(b&&!b.disabled){b.click();window.scrollTo(0,0);say('이전 문제로 이동');return}say('첫 문제예요.');return}
  if(cmd==='review'){const b=document.querySelector('.review-toggle');if(b){b.click();const on=document.querySelector('.review-toggle')?.getAttribute('aria-pressed')==='true';say(on?'★ 복습 표시했어요.':'복습 표시를 해제했어요.');return}say('복습 버튼을 찾지 못했어요.');return}
  if(cmd==='clear'){const f=shortField();if(f){setField(f,'');return}const sel=optionButtons().filter(b=>b.classList.contains('selected')&&!b.disabled);if(sel.length){sel.forEach(b=>b.click());say('선택을 지웠어요.');return}say('지울 답이 없어요.');return}
+ if(cmd==='submit'){if(!(document.getElementById('submit')||findByText('제출'))){say('지금은 제출할 수 있는 화면이 아니에요.');return}pending={cmd:'submit',t:Date.now()};say('채점을 위해 제출할까요?','“확인”이라고 말하면 제출해요. 다른 말을 하면 취소돼요.',true);return}
+ if(cmd==='exit'){const b=document.getElementById('exit')||findByText('나중에 이어하기');if(!b){say('지금은 나갈 수 있는 화면이 아니에요.');return}pending={cmd:'exit',t:Date.now()};say('시험에서 나갈까요?','“확인”이라고 말하면 나가요. 다른 말을 하면 취소돼요.',true);return}
  if(cmd==='stop'){stop();say('음성 답안을 껐어요.');return}
  if(cmd==='help'){say('음성 명령',HELP);return}
 }
@@ -442,15 +446,20 @@ function pick(bs,u){
  for(const t of toks){
   if(ox){const id=OWORDS.includes(t)?'O':XWORDS.includes(t)?'X':null;if(id){const b=bs.find(x=>idOf(x)===id);if(b)picks.push(b);continue}return null}
   let b=null;
-  if(upper&&LET[t]){b=bs.find(x=>labelOf(x).toLowerCase()===LET[t])}
+  if(upper&&(LET[t]||t==='이')){const k=LET[t]||'e';b=bs.find(x=>labelOf(x).toLowerCase()===k)}
   else if(NUM[t]){b=bs[NUM[t]-1]}
   else if(LET[t]){b=bs.find(x=>labelOf(x).toLowerCase()===LET[t])}
   if(!b)return null;picks.push(b)
  }
  return picks.length?picks:null;
 }
+function execPending(cmd){
+ if(cmd==='submit'){const b=document.getElementById('submit')||findByText('전체 제출');if(b&&!b.disabled){stop();say('제출합니다.');b.click();return}say('제출 버튼을 찾지 못했어요.');return}
+ if(cmd==='exit'){const b=document.getElementById('exit')||findByText('나중에 이어하기');if(b){stop();b.click();return}say('나가기 버튼을 찾지 못했어요.')}
+}
 function handle(alts){
  const first=clean(alts[0]);if(!first)return;
+ if(pending){const p=pending;pending=null;if(Date.now()-p.t<12000&&alts.some(a=>YES.test(clean(a)))){execPending(p.cmd);return}say('취소했어요.');if(Date.now()-p.t<12000)return}
  for(const a of alts){const u=clean(a);for(const [re,cmd] of CMD){if(re.test(u)){runCommand(cmd);return}}}
  const f=shortField();
  if(f){
@@ -485,7 +494,12 @@ btn.addEventListener('click',()=>{if(!SR)return;active?(stop(),say('음성 답�
 if(!SR){btn.disabled=true;btn.textContent='🎤 음성 미지원';btn.title='이 브라우저는 음성 인식을 지원하지 않아요. 크롬을 사용해 주세요.'}
 else if(ios){btn.title='아이폰 사파리에서는 음성 인식이 불안정할 수 있어요.'}
 let t=null;
-function refresh(){const show=Boolean(document.querySelector('button.option, #shortanswer, #short'));box.classList.toggle('show',show);if(!show){if(active)stop();statusEl.classList.remove('show')}}
+function place(show){
+ const ex=show?(document.getElementById('exit')||[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='나중에 이어하기')):null;
+ if(ex){let w=ex.parentElement;if(!w.classList.contains('voice-actions')){w=document.createElement('span');w.className='voice-actions';ex.parentNode.insertBefore(w,ex);w.appendChild(ex)}if(btn.nextSibling!==ex||btn.parentElement!==w)w.insertBefore(btn,ex);btn.classList.add('inline')}
+ else{if(btn.parentElement!==box)box.appendChild(btn);btn.classList.remove('inline')}
+}
+function refresh(){const show=Boolean(document.querySelector('button.option, #shortanswer, #short'));box.classList.toggle('show',show);place(show);if(!show){if(active)stop();statusEl.classList.remove('show')}}
 new MutationObserver(()=>{clearTimeout(t);t=setTimeout(refresh,80)}).observe(document.body,{childList:true,subtree:true});
 refresh();
 window.__voice={handle,pick,tokens};
