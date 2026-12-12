@@ -5,7 +5,7 @@ const wm=/week(\d+)/.exec(path),week=wm?+wm[1]:null;
 const all=DATA[sub],mine=week?all.filter(x=>x.w.includes(week)):[];
 const key=t=>t.split(/[\s(/]/)[0];
 const css=`
-#ns{position:fixed;z-index:30;left:max(16px,calc(50% - 360px - 300px));top:84px;width:276px;max-height:calc(100vh - 108px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.08);font-size:.88rem;line-height:1.5}
+#ns{position:fixed;z-index:30;left:max(16px,calc(50% - 360px - 300px));top:calc(50% + 28px);transform:translateY(-50%);width:276px;max-height:calc(100vh - 160px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.08);font-size:.88rem;line-height:1.5}
 #ns h5{margin:0 0 8px;font-size:.78rem;color:var(--a);letter-spacing:.04em}
 #ns .row{display:flex;gap:6px;align-items:center}
 #ns input{flex:1;min-width:0;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
@@ -22,7 +22,7 @@ const css=`
 #ns .empty{color:var(--sub);font-size:.82rem}
 .sq{background:#ffd54a;color:#1a1400;border-radius:3px;padding:0 1px}.sq.cur{background:#ff8a3d;color:#fff;outline:2px solid #ff8a3d}
 #nsb{display:none;position:fixed;z-index:31;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;background:var(--a);color:var(--bg);font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
-@media(max-width:1239px){#nsb{display:block}#ns{display:none;left:12px;right:12px;top:auto;bottom:76px;width:auto;max-height:62vh}#ns.open{display:block}}
+@media(max-width:1239px){#nsb{display:block}#ns{display:none;left:12px;right:12px;top:auto;bottom:76px;transform:none;width:auto;max-height:62vh}#ns.open{display:block}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
