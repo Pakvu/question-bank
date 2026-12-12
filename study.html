@@ -10,4 +10,35 @@
 .subject-bar>a.study-tab{display:inline-block!important;margin:0!important;padding:9px 14px!important;border:1px solid #7b8fc2!important;border-radius:8px!important;background:transparent!important;color:#fff!important;text-decoration:none!important;font-size:16px;line-height:normal}
 .subject-bar>a.study-tab:hover,.subject-bar>a.study-tab[aria-current="page"]{background:#2f4a94!important}
 .subject-bar>a.study-tab:focus-visible{outline:3px solid #5b8def;outline-offset:3px}
-</style></head><body><div class="subject-bar" id="subject-bar"><button type="button" class="subject-toggle" id="subject-toggle" aria-label="과목 메뉴" aria-expanded="false" aria-controls="subject-drawer"><span aria-hidden="true">☰</span> 과목 메뉴</button><nav class="subject-drawer" id="subject-drawer" aria-label="과목 이동" hidden><a href="./index.html?v=20261212-navy">전체 과목</a><a href="./biology.html?v=20261212-navy">생명과학</a><a href="./maumri.html?v=20261212-navy">마움리</a><a href="./dongbuka.html?v=20261212-navy">동북아</a></nav><a class="study-tab" href="./study.html?v=20261212-navy" aria-current="page">공부하기</a></div><main><p>나의 학습 공간</p><h1>공부하기</h1><p>문제를 풀기 전에 강의 내용을 흐름으로 훑어보세요.</p><div class="grid"><a href="https://pakvu.github.io/study-notes/maumri/"><h2>마움리</h2><p>1~7·10~12주차 요약 노트 · 족보 보충 · 용어 사전</p><b>공부 노트 열기</b></a><a href="https://pakvu.github.io/study-notes/"><h2>동북아</h2><p>6~14주차 요약 노트 · 흐름도와 연표 · 용어 사전</p><b>공부 노트 열기</b></a></div></main><script>(()=>{const bar=document.getElementById('subject-bar'),button=document.getElementById('subject-toggle'),menu=document.getElementById('subject-drawer');function close(){menu.hidden=true;button.setAttribute('aria-expanded','false')}button.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;button.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!bar.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();button.focus()}})})();</script></body></html>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="toss-home">
+body{font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:#f2f4f6;color:#191f28;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+main.wrap,main{padding-top:56px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.045em;line-height:1.3;margin:10px 0 14px;color:#191f28}
+p{color:#4e5968}small{color:#8b95a1}
+.left>div>p:first-child,main>p:first-child{color:#1d3a8a;font-weight:700;font-size:14px;letter-spacing:.04em;margin:0}
+.grid a,main>.grid a{background:#fff;border:0;border-radius:24px;box-shadow:0 4px 24px rgba(2,32,71,.06);padding:28px 26px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.grid a:hover{background:#fff;transform:translateY(-4px);box-shadow:0 12px 32px rgba(2,32,71,.12)}
+.grid a:active{transform:scale(.98)}
+.grid h2{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#191f28;margin:0 0 10px}
+.grid p{font-size:15px;margin:0 0 22px;color:#6b7684}
+.grid b{color:#1d3a8a;font-size:15px}
+.dday,.cal{border:0;border-radius:24px;box-shadow:0 4px 24px rgba(2,32,71,.06);padding:24px}
+.dday h3{font-size:16px;color:#191f28;font-weight:700;margin-bottom:6px}
+.dday button,.cal-head button{background:#f2f4f6;border:0;border-radius:10px;color:#4e5968;font-weight:600;padding:7px 12px;transition:background .15s}
+.dday button:hover,.cal-head button:hover{background:#e5e8eb}
+.dd-row{border-top:0;padding:12px 0}.dd-name{font-size:17px}.dd-date{color:#8b95a1}
+.dd-n{font-weight:800;color:#1d3a8a}
+.dd-edit input{background:#f9fafb;border:1px solid #e5e8eb;border-radius:10px;color:#191f28}
+.cal-head b{font-weight:800}
+.cal-grid .d{border-radius:50%;transition:background .15s}
+.cal-grid .d.today{outline:0;background:#e8efff;color:#1d3a8a}
+.cal-grid .d.exam{background:#1d3a8a;color:#fff}
+.cal-grid .d.today.exam{background:#1d3a8a;color:#fff}
+.cal-list{color:#4e5968}
+.subject-bar{background:#14234a;padding:10px 24px}
+.subject-toggle,.subject-bar>a.study-tab{border:0!important;background:rgba(255,255,255,.1)!important;border-radius:12px!important;font-weight:600}
+.subject-toggle:hover,.subject-bar>a.study-tab:hover,.subject-bar>a.study-tab[aria-current="page"]{background:rgba(255,255,255,.2)!important}
+.subject-drawer{background:#fff!important;border:0!important;border-radius:0 0 20px 20px!important;box-shadow:0 16px 40px rgba(2,32,71,.18)!important}
+.subject-drawer a{background:#f7f8fa!important;color:#191f28!important;border:0!important;border-radius:14px!important;font-weight:600}
+.subject-drawer a:hover,.subject-drawer a[aria-current="page"]{background:#e8efff!important;color:#1d3a8a!important}
+</style></head><body><div class="subject-bar" id="subject-bar"><button type="button" class="subject-toggle" id="subject-toggle" aria-label="과목 메뉴" aria-expanded="false" aria-controls="subject-drawer"><span aria-hidden="true">☰</span> 과목 메뉴</button><nav class="subject-drawer" id="subject-drawer" aria-label="과목 이동" hidden><a href="./index.html?v=20261212-toss">전체 과목</a><a href="./biology.html?v=20261212-toss">생명과학</a><a href="./maumri.html?v=20261212-toss">마움리</a><a href="./dongbuka.html?v=20261212-toss">동북아</a></nav><a class="study-tab" href="./study.html?v=20261212-toss" aria-current="page">공부하기</a></div><main><p>나의 학습 공간</p><h1>공부하기</h1><p>문제를 풀기 전에 강의 내용을 흐름으로 훑어보세요.</p><div class="grid"><a href="https://pakvu.github.io/study-notes/maumri/"><h2>마움리</h2><p>1~7·10~12주차 요약 노트 · 족보 보충 · 용어 사전</p><b>공부 노트 열기</b></a><a href="https://pakvu.github.io/study-notes/"><h2>동북아</h2><p>6~14주차 요약 노트 · 흐름도와 연표 · 용어 사전</p><b>공부 노트 열기</b></a></div></main><script>(()=>{const bar=document.getElementById('subject-bar'),button=document.getElementById('subject-toggle'),menu=document.getElementById('subject-drawer');function close(){menu.hidden=true;button.setAttribute('aria-expanded','false')}button.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;button.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!bar.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();button.focus()}})})();</script></body></html>
