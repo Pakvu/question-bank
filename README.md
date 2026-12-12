@@ -36,6 +36,6 @@
 | `biology.html` | 생명과학 |
 | `dongbuka.html` | 동북아 |
 | `maumri.html` | 마움리 |
-| `study.html` | 공부하기 (요약 노트 모음, 노트는 [study-notes](https://github.com/Pakvu/study-notes) 저장소) |
+| `study.html` | 공부하기 (요약 노트 모음, 노트는 `notes/` 폴더) |
 
 각 페이지는 문제 데이터와 코드가 한 파일에 들어 있으며, `main` 브랜치에 올리면 GitHub Pages로 자동 배포됩니다. 빌드 과정은 없습니다.
