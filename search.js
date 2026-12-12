@@ -5,7 +5,7 @@ const wm=/week(\d+)/.exec(path),week=wm?+wm[1]:null;
 const all=DATA[sub],mine=week?all.filter(x=>x.w.includes(week)):[];
 const key=t=>t.split(/[\s(/]/)[0];
 const css=`
-#ns{position:fixed;z-index:30;left:max(16px,calc(50% - 360px - 300px));top:calc(50% + 28px);transform:translateY(-50%);width:276px;max-height:calc(100vh - 160px);overflow:auto;background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-radius:20px;padding:14px;box-shadow:none;opacity:.82;transition:opacity .25s ease,background .25s ease;animation:nsin .6s ease both;font-size:.88rem;line-height:1.5}
+#ns{position:fixed;z-index:30;left:max(16px,calc(50% - 360px - 300px));top:calc(50% + 28px);transform:translateY(-50%);width:276px;max-height:calc(100vh - 160px);overflow:auto;background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:0;border-radius:20px;padding:14px;box-shadow:none;opacity:.82;transition:opacity .25s ease,background .25s ease;animation:nsin .6s ease both;translate:0 var(--ny,0px);will-change:translate;font-size:.88rem;line-height:1.5}
 #ns:hover,#ns:focus-within{opacity:1;background:var(--card)}
 @keyframes nsin{from{opacity:0;transform:translateY(calc(-50% + 8px))}to{opacity:.82;transform:translateY(-50%)}}
 #ns h5{margin:0 0 8px;font-size:.78rem;color:var(--a);letter-spacing:.04em}
@@ -63,4 +63,21 @@ let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>run(q.
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();hits.length?go(e.shiftKey?cur-1:cur+1):run(q.value)}if(e.key==='Escape'){q.value='';run('')}});
 box.querySelector('#nsn').onclick=()=>go(cur+1);box.querySelector('#nsp').onclick=()=>go(cur-1);
 box.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){q.value=t.dataset.k;run(q.value)}});
+
+/* 관성: 스크롤 속도만큼 살짝 끌려갔다가 스프링으로 돌아옴 */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+let y=0,v=0,last=scrollY,raf=0;
+const K=.07,D=.84;
+function step(){
+ y+=v;v=(v-y*K)*D;
+ const d=Math.max(-14,Math.min(14,y));
+ box.style.setProperty('--ny',d.toFixed(2)+'px');
+ if(Math.abs(y)>.05||Math.abs(v)>.05)raf=requestAnimationFrame(step);else{box.style.setProperty('--ny','0px');raf=0}
+}
+addEventListener('scroll',()=>{
+ const dy=scrollY-last;last=scrollY;
+ v+=Math.max(-40,Math.min(40,dy))*-.08;
+ if(!raf)raf=requestAnimationFrame(step);
+},{passive:true});
+}
 })();
