@@ -66,17 +66,15 @@ box.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){q.va
 
 /* 관성: 스크롤 속도만큼 살짝 끌려갔다가 스프링으로 돌아옴 */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-let y=0,v=0,last=scrollY,raf=0;
-const K=.07,D=.84;
+let y=0,tg=0,last=scrollY,raf=0;
 function step(){
- y+=v;v=(v-y*K)*D;
- const d=Math.max(-14,Math.min(14,y));
- box.style.setProperty('--ny',d.toFixed(2)+'px');
- if(Math.abs(y)>.05||Math.abs(v)>.05)raf=requestAnimationFrame(step);else{box.style.setProperty('--ny','0px');raf=0}
+ tg*=.94;y+=(tg-y)*.06;
+ box.style.setProperty('--ny',y.toFixed(2)+'px');
+ if(Math.abs(y)>.03||Math.abs(tg)>.03)raf=requestAnimationFrame(step);else{box.style.setProperty('--ny','0px');raf=0}
 }
 addEventListener('scroll',()=>{
  const dy=scrollY-last;last=scrollY;
- v+=Math.max(-40,Math.min(40,dy))*-.08;
+ tg=Math.max(-9,Math.min(9,tg-dy*.12));
  if(!raf)raf=requestAnimationFrame(step);
 },{passive:true});
 }
