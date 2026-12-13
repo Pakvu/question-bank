@@ -19,9 +19,11 @@ const css=`
 #nr .btns{margin-top:8px}#nr .btns button{flex:1}#nr .btns .pp{flex:2;background:var(--a);color:var(--bg)}
 #nr .vol{margin-top:10px}#nr .vol span:first-child{font-size:1rem;cursor:pointer}
 #nr select{padding:7px 4px;font-weight:500}
-#nr .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#nr .chips button{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500;border-radius:999px;padding:4px 10px;font-size:.82rem}
-#nr .chips button.on{border-color:var(--a);color:var(--a);font-weight:700}
+#nr .chips{display:grid;gap:4px;margin-top:10px}
+#nr .chips button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500;border-radius:10px;padding:8px 10px;font-size:.84rem;line-height:1.35}
+#nr .chips button small{color:var(--sub);font-size:.74rem;flex:none}
+#nr .chips button:hover{border-color:var(--a)}
+#nr .chips button.on{border-color:var(--a);background:var(--soft);color:var(--a);font-weight:700}
 #nrb{display:none;position:fixed;z-index:31;right:76px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;background:var(--a);color:var(--bg);font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #nrb.on{outline:3px solid color-mix(in srgb,var(--a) 40%,transparent)}
 @media(max-width:1239px){#nrb{display:block}#nr{display:none;left:12px;right:12px;top:auto;bottom:76px;transform:none;width:auto;max-height:62vh;opacity:1;animation:none;background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.15)}#nr.open{display:block}}
@@ -41,7 +43,7 @@ const rs=$('#nrr');rs.value=String(rate);if(rs.value!==String(rate)){rs.value='1
 a.playbackRate=rate;a.volume=vol;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const chips=$('#nrk');
-CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.n;b.onclick=()=>{a.currentTime=c.t+0.02;if(a.paused)play()};chips.appendChild(b)});
+CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><small>'+fmt(c.t)+'</small>';b.firstChild.textContent=c.n;b.onclick=()=>{a.currentTime=c.t+0.02;if(a.paused)play()};chips.appendChild(b)});
 function chIdx(t){let k=0;CH.forEach((c,i)=>{if(c.t<=t+0.05)k=i});return k}
 const sk=$('#nrs'),tm=$('#nrt'),cur=$('#nrc'),pp=$('#nrpp');
 let drag=false,lastSave=0;
