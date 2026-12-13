@@ -17,6 +17,7 @@ const css=`
 #nr .tm{font-size:.78rem;color:var(--sub);min-width:84px;text-align:right}
 #nr button,#nr select{border:0;background:var(--soft);color:var(--a);border-radius:10px;padding:7px 0;font:inherit;font-weight:700;cursor:pointer}
 #nr .btns{margin-top:8px}#nr .btns button{flex:1}#nr .btns .pp{flex:2;background:var(--a);color:var(--bg)}
+#nr .vol{margin-top:10px}#nr .vol span:first-child{font-size:1rem;cursor:pointer}
 #nr select{padding:7px 4px;font-weight:500}
 #nr .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #nr .chips button{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500;border-radius:999px;padding:4px 10px;font-size:.82rem}
@@ -28,16 +29,16 @@ const css=`
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const h1=document.querySelector('h1');
 const box=document.createElement('aside');box.id='nr';box.setAttribute('aria-label','라디오');
-box.innerHTML=`<h5>🎧 ${week}주차 라디오</h5><div class="cur" id="nrc"></div><div class="row"><input id="nrs" type="range" min="0" max="${Math.floor(D)}" value="0" step="1" aria-label="재생 위치"><span class="tm" id="nrt"></span></div><div class="row btns"><button id="nrp" type="button" aria-label="이전 장">⏮</button><button id="nrb1" type="button" aria-label="15초 뒤로">−15</button><button id="nrpp" class="pp" type="button">▶ 재생</button><button id="nrf" type="button" aria-label="15초 앞으로">+15</button><button id="nrn" type="button" aria-label="다음 장">⏭</button></div><div class="row" style="margin-top:8px"><select id="nrr" aria-label="재생 속도"><option value="0.8">0.8배</option><option value="0.9">0.9배</option><option value="1" selected>1배</option><option value="1.15">1.15배</option><option value="1.3">1.3배</option><option value="1.5">1.5배</option></select></div><div class="chips" id="nrk"></div>`;
+box.innerHTML=`<h5>🎧 ${week}주차 라디오</h5><div class="cur" id="nrc"></div><div class="row"><input id="nrs" type="range" min="0" max="${Math.floor(D)}" value="0" step="1" aria-label="재생 위치"><span class="tm" id="nrt"></span></div><div class="row btns"><button id="nrp" type="button" aria-label="이전 장">⏮</button><button id="nrb1" type="button" aria-label="15초 뒤로">−15</button><button id="nrpp" class="pp" type="button">▶ 재생</button><button id="nrf" type="button" aria-label="15초 앞으로">+15</button><button id="nrn" type="button" aria-label="다음 장">⏭</button></div><div class="row vol"><span id="nrvi" aria-hidden="true">🔊</span><input id="nrv" type="range" min="0" max="100" value="100" step="1" aria-label="볼륨"><span class="tm" id="nrvt" style="min-width:38px">100%</span></div><div class="row" style="margin-top:8px"><select id="nrr" aria-label="재생 속도"><option value="0.8">0.8배</option><option value="0.9">0.9배</option><option value="1" selected>1배</option><option value="1.15">1.15배</option><option value="1.3">1.3배</option><option value="1.5">1.5배</option></select></div><div class="chips" id="nrk"></div>`;
 document.body.appendChild(box);
 const fab=document.createElement('button');fab.id='nrb';fab.type='button';fab.textContent='🎧';fab.setAttribute('aria-label','라디오 열기');document.body.appendChild(fab);
 fab.onclick=()=>{const o=box.classList.toggle('open');const ns=document.getElementById('ns');if(o&&ns)ns.classList.remove('open')};
 const $=s=>box.querySelector(s);
 const a=new Audio(new URL('radio'+week+'.mp3',base));a.preload='metadata';
-let rate=1,saved=0;
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.r)rate=o.r;if(o.t>=0&&o.t<D-3)saved=o.t}catch(e){}
+let rate=1,saved=0,vol=1;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.r)rate=o.r;if(o.v>=0&&o.v<=1)vol=o.v;if(o.t>=0&&o.t<D-3)saved=o.t}catch(e){}
 const rs=$('#nrr');rs.value=String(rate);if(rs.value!==String(rate)){rs.value='1';rate=1}
-a.playbackRate=rate;
+a.playbackRate=rate;a.volume=vol;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const chips=$('#nrk');
 CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.n;b.onclick=()=>{a.currentTime=c.t+0.02;if(a.paused)play()};chips.appendChild(b)});
@@ -50,7 +51,7 @@ function ui(){
  tm.textContent=fmt(t)+' / '+fmt(D);
  const k=chIdx(t);cur.textContent=CH[k]?CH[k].n:'';
  [...chips.children].forEach((b,i)=>b.classList.toggle('on',i===k));
- if(Date.now()-lastSave>2000){lastSave=Date.now();try{localStorage.setItem(KEY,JSON.stringify({t:t,r:rate}))}catch(e){}}
+ if(Date.now()-lastSave>2000){lastSave=Date.now();try{localStorage.setItem(KEY,JSON.stringify({t:t,r:rate,v:vol}))}catch(e){}}
 }
 function play(){a.playbackRate=rate;a.play().catch(()=>{})}
 a.addEventListener('loadedmetadata',()=>{if(saved)a.currentTime=saved;ui()});
@@ -65,13 +66,18 @@ $('#nrp').onclick=()=>{const t=a.currentTime,k=chIdx(t);a.currentTime=(t-CH[k].t
 $('#nrn').onclick=()=>{const k=chIdx(a.currentTime);if(k+1<CH.length)a.currentTime=CH[k+1].t+0.02};
 sk.addEventListener('input',()=>{drag=true;tm.textContent=fmt(+sk.value)+' / '+fmt(D)});
 sk.addEventListener('change',()=>{drag=false;a.currentTime=+sk.value});
-rs.onchange=()=>{rate=+rs.value;a.playbackRate=rate;try{localStorage.setItem(KEY,JSON.stringify({t:a.currentTime,r:rate}))}catch(e){}};
+rs.onchange=()=>{rate=+rs.value;a.playbackRate=rate;try{localStorage.setItem(KEY,JSON.stringify({t:a.currentTime,r:rate,v:vol}))}catch(e){}};
 if('mediaSession' in navigator){
  try{navigator.mediaSession.metadata=new MediaMetadata({title:(h1?h1.textContent.trim():week+'주차')+' · 라디오',artist:'동북아 공부 라디오'});
  navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',()=>a.pause());
  navigator.mediaSession.setActionHandler('seekbackward',()=>{a.currentTime=Math.max(0,a.currentTime-15)});
  navigator.mediaSession.setActionHandler('seekforward',()=>{a.currentTime=Math.min(D-0.5,a.currentTime+15)})}catch(e){}
 }
+const vs=$('#nrv'),vt=$('#nrvt'),vi=$('#nrvi');let pre=1;
+function setVol(v,keep){vol=Math.max(0,Math.min(1,v));a.volume=vol;a.muted=false;vs.value=Math.round(vol*100);vt.textContent=Math.round(vol*100)+'%';vi.textContent=vol===0?'🔇':vol<.5?'🔉':'🔊';if(!keep)try{localStorage.setItem(KEY,JSON.stringify({t:a.currentTime,r:rate,v:vol}))}catch(e){}}
+vs.addEventListener('input',()=>{setVol(vs.value/100);if(vol>0)pre=vol});
+vi.onclick=()=>{if(vol>0){pre=vol;setVol(0)}else setVol(pre||1)};
+setVol(vol,true);
 a.addEventListener('error',()=>{box.remove();fab.remove()});
 ui();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
