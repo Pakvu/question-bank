@@ -32,7 +32,7 @@ const box=document.createElement('aside');box.id='ns';box.setAttribute('aria-lab
 box.innerHTML=`<h5>용어 검색</h5><div class="row"><input id="nsq" type="search" placeholder="용어를 입력하세요" aria-label="용어 검색" autocomplete="off"><button id="nsp" type="button" aria-label="이전">↑</button><button id="nsn" type="button" aria-label="다음">↓</button></div><div class="cnt" id="nsc"></div><div class="res" id="nsr"></div><h5 style="margin-top:14px">${week?week+'주차 핵심 용어':'핵심 용어'}</h5><div class="chips" id="nsk"></div>`;
 document.body.appendChild(box);
 const fab=document.createElement('button');fab.id='nsb';fab.type='button';fab.textContent='🔍';fab.setAttribute('aria-label','용어 검색 열기');document.body.appendChild(fab);
-fab.onclick=()=>{box.classList.toggle('open');if(box.classList.contains('open'))q.focus()};
+fab.onclick=()=>{const nr=document.getElementById('nr');if(nr)nr.classList.remove('open');box.classList.toggle('open');if(box.classList.contains('open'))q.focus()};
 const q=box.querySelector('#nsq'),cnt=box.querySelector('#nsc'),res=box.querySelector('#nsr'),chips=box.querySelector('#nsk');
 chips.innerHTML=mine.length?mine.map(x=>`<button type="button" data-k="${esc(key(x.t))}" title="${esc(x.d)}">${esc(x.t)}</button>`).join(''):'<span class="empty">이 페이지에 등록된 핵심 용어가 없습니다.</span>';
 let hits=[],cur=-1;

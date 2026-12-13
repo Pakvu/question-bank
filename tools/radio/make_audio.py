@@ -63,7 +63,7 @@ def concat_raw(parts, out):
 
 
 async def make(week):
-    _, lines = parse(os.path.join(HERE, f's{week:02d}.txt'))
+    chs, lines = parse(os.path.join(HERE, f's{week:02d}.txt'))
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, f'radio{week}.mp3')
     with tempfile.TemporaryDirectory() as tmp:
@@ -76,7 +76,11 @@ async def make(week):
         print()
         starts = concat_reencode(parts, out, tmp) if shutil.which('ffmpeg') else concat_raw(parts, out)
     total = MP3(out).info.length
-    json.dump({'t': starts, 'd': round(total, 2)}, open(os.path.join(OUT, f'radio{week}.json'), 'w'))
+    first = {}
+    for i, (_s, _t, c) in enumerate(lines):
+        first.setdefault(c, i)
+    ch = [{'n': chs[c], 't': starts[first[c]]} for c in sorted(first)]
+    json.dump({'t': starts, 'd': round(total, 2), 'ch': ch}, ensure_ascii=False, fp= open(os.path.join(OUT, f'radio{week}.json'), 'w'))
     print(f'  → {out} ({os.path.getsize(out) / 1e6:.1f}MB, {total / 60:.1f}분)')
 
 
