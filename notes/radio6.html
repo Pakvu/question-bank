@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>동북아 6주차 라디오 · 동아시아, 누가 어떤 동네를 만들까</title><meta name="claude:search" content="동북아 6주차 강의 내용을 두 진행자가 대화로 풀어 주는 라디오 형식의 학습 페이지. 재생 버튼으로 음성으로 들을 수 있고 대본도 함께 보임."><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--sub:#5b6675;--line:#dde2e9;--a:#1f5c8b;--soft:#e8f1f8;--mk:#ffe49a;--mki:#3d2c00;--ba:#e8f1f8;--bb:#fdf1e3}
+@media(prefers-color-scheme:dark){:root{--bg:#11151b;--card:#1a212b;--ink:#e8edf3;--sub:#a3afbd;--line:#2e3845;--a:#7fbbe8;--soft:#1e3042;--mk:#6b5310;--mki:#fff1c2;--ba:#1e3042;--bb:#3a2c1a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:0 16px 200px}
+header{padding:20px 0 8px}header small{color:var(--a);font-weight:700}h1{font-size:1.5rem;line-height:1.3;margin:4px 0 8px}
+.sub{color:var(--sub);font-size:.92rem;margin:0}
+.top{margin:12px 0 0;font-size:.9rem;display:flex;gap:14px;flex-wrap:wrap}.top a{color:var(--a)}
+mark{background:var(--mk);color:var(--mki);padding:0 2px;border-radius:3px}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+h2{font-size:1.1rem;margin:30px 0 10px;padding-top:10px;border-top:3px solid var(--a)}
+.ln{display:flex;flex-direction:column;margin:10px 0;max-width:92%;cursor:pointer}
+.ln b{font-size:.75rem;color:var(--sub);margin:0 6px 2px}
+.ln p{margin:0;padding:9px 13px;border-radius:14px;background:var(--ba);border:2px solid transparent}
+.ln.B{margin-left:auto;align-items:flex-end}.ln.B p{background:var(--bb)}
+.ln.on p{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.pin{max-width:720px;margin:0 auto}
+.row{display:flex;align-items:center;gap:8px}
+.row.btns{justify-content:space-between;margin-top:6px}
+.player button,.player select{font:inherit;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 0;min-width:44px;cursor:pointer}
+.player button.main{background:var(--a);color:var(--bg);border-color:var(--a);flex:1.4;font-weight:700}
+.player button{flex:1}.player select{padding:8px 6px;flex:1.2}
+input[type=range]{flex:1;accent-color:var(--a)}
+.pos{font-size:.8rem;color:var(--sub);min-width:62px;text-align:right}
+.cur{font-size:.82rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+details{margin-top:6px;font-size:.85rem}summary{color:var(--sub);cursor:pointer}
+details label{display:flex;gap:8px;align-items:center;margin-top:6px}details select{flex:1}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<p class="top"><a href="https://pakvu.github.io/question-bank/study.html">← 문제은행 · 공부하기</a><a href="./week06.html">6주차 노트 보기</a><a href="./index.html">용어 사전</a></p>
+<header><small>동북아 6주차 라디오</small><h1>동아시아, 누가 어떤 동네를 만들까</h1><p class="sub">약 15분 · 하나와 도윤이 비유로 풀어 주는 방송 · 화면을 켠 채로 들어 주세요</p></header>
+<div class="note" id="warn" hidden></div>
+<div class="note">▶ 재생을 누르면 대본을 읽어 줘요. <span id="mode"></span> 말풍선을 누르면 그 줄부터 들려요. 형광 표시는 시험에 나오는 핵심 용어예요.</div>
+<div class="chips" id="chs"></div>
+<h2 id="c0">오프닝</h2><div class="ln A" data-i="0"><b>하나</b><p>안녕하세요, 동북아 공부 라디오의 하나입니다. 오늘은 6주차, <mark>동아시아, 누가 어떤 동네를 만들까</mark>예요.</p></div><div class="ln B" data-i="1"><b>도윤</b><p>안녕하세요, 도윤입니다. 이번 주의 질문은 이거예요. <mark>미국·중국·일본·한국은 각각 어떤 동아시아를 원할까?</mark></p></div><div class="ln A" data-i="2"><b>하나</b><p>쉽게 말해서, 같은 동네에 모임을 만들려는데 회원 범위와 반장 자리를 두고 다투는 이야기예요.</p></div><div class="ln B" data-i="3"><b>도윤</b><p>수업은 세 칸이에요. 1교시는 지역주의와 미국, 2교시는 중국의 구상, 3교시는 일본과 한국의 구상이에요.</p></div><h2 id="c1">1교시 · 동아시아 지역주의와 미국</h2><div class="ln A" data-i="4"><b>하나</b><p>먼저 협력이 어떻게 커졌는지 연표로 훑어볼게요. 1989년에 APEC이 출범해요. 아시아와 태평양을 함께 묶은 모임이에요.</p></div><div class="ln B" data-i="5"><b>도윤</b><p>1990년에는 말레이시아의 마하티르 총리가 <mark>동아시아경제그룹</mark>, EAEG를 제안해요. 쉽게 말하면 미국을 뺀 아시아 모임인데, 미국이 반대해서 좌절돼요.</p></div><div class="ln A" data-i="6"><b>하나</b><p>큰 전환점은 1997년 <mark>외환위기</mark>예요. 나라들이 갑자기 달러가 부족해져서 휘청했어요. 일본이 아시아통화기금, AMF를 만들자고 했지만 이것도 좌절돼요.</p></div><div class="ln B" data-i="7"><b>도윤</b><p>대신 <mark>아세안 플러스 쓰리</mark>가 출범해요. 동남아 열 나라에 한국·중국·일본 세 나라를 더한 모임이에요.</p></div><div class="ln A" data-i="8"><b>하나</b><p>2000년에는 <mark>치앙마이 이니셔티브</mark>가 나와요. 급할 때 외화를 서로 빌려주겠다는 약속이에요. 반 친구들이 용돈이 떨어질 때를 대비해서 비상금을 같이 모아 두는 것과 비슷해요.</p></div><div class="ln B" data-i="9"><b>도윤</b><p>2005년에는 <mark>동아시아정상회의</mark>, 줄여서 EAS가 출범하고요, 인도와 호주, 뉴질랜드까지 들어와요. 2022년에는 <mark>알셉</mark>, 곧 RCEP이 발효돼요.</p></div><div class="ln A" data-i="10"><b>하나</b><p>그런데 결론은 이거예요. 겉은 넓어졌지만 아직 진짜 공동체는 아니에요. 중국과 일본이 주도권을 두고 다투기 때문이에요.</p></div><div class="ln B" data-i="11"><b>도윤</b><p>공동체가 되려면 두 가지가 필요해요. <mark>지역화</mark>와 <mark>지역주의</mark>예요. 헷갈리기 쉬우니까 비유로 갈게요.</p></div><div class="ln A" data-i="12"><b>하나</b><p><mark>지역화</mark>는 시장과 기업이 알아서 이어지는 거예요. 우리 동네 가게들끼리 자연스럽게 물건을 주고받는 모습이죠. 동아시아는 여기가 강해요. 공장과 무역이 촘촘히 연결돼 있거든요.</p></div><div class="ln B" data-i="13"><b>도윤</b><p><mark>지역주의</mark>는 나라들이 제도와 규칙, 소속감을 일부러 만드는 거예요. 동네 주민회를 만들고 회칙을 정하는 거죠. 동아시아는 여기가 약해요.</p></div><div class="ln A" data-i="14"><b>하나</b><p>여기에 <mark>인식공동체</mark>가 더해져요. 국경을 넘어 지식과 가치를 공유하는 전문가 네트워크예요. 다른 나라 학자들이 같은 문제를 같은 방식으로 고민하면서 생각을 맞춰 가는 거예요.</p></div><div class="ln B" data-i="15"><b>도윤</b><p>경쟁의 본질은 두 가지예요. 하나는 <mark>지역 아키텍처 경쟁</mark>, 어떤 범위와 규범과 제도로 지역을 지을지를 다투는 거예요. 건축 설계도를 두고 싸우는 모습이에요.</p></div><div class="ln A" data-i="16"><b>하나</b><p>다른 하나는 <mark>매력 경쟁</mark>, 곧 <mark>소프트파워</mark>예요. 강제나 돈이 아니라 매력으로 원하는 걸 얻는 힘이에요. 인기 많은 친구 주위에 사람들이 모이는 것과 같아요.</p></div><div class="ln B" data-i="17"><b>도윤</b><p>이제 미국의 설계도예요. 키워드는 <mark>자유</mark>예요. 냉전기에는 공산권과 구분해서 <mark>자유세계</mark>라고 불렀어요.</p></div><div class="ln A" data-i="18"><b>하나</b><p>클린턴 시기에는 <mark>워싱턴 컨센서스</mark>예요. 컨센서스는 "다 같이 합의한 처방"이라는 뜻이에요. 시장을 열고, 공기업을 민영화하고, 규제를 푸는 처방이에요. 1989년에 국제경제연구소의 존 윌리엄슨이 중남미를 위한 열 가지 처방으로 제시했어요.</p></div><div class="ln B" data-i="19"><b>도윤</b><p>부시 시기에는 <mark>민주주의 확산</mark>이에요. 민주국가끼리는 전쟁을 안 한다는 생각이에요.</p></div><div class="ln A" data-i="20"><b>하나</b><p>오바마는 <mark>아시아 재균형</mark>, 영어로 피벗이에요. 그리고 TPP를 추진했어요. 트럼프 1기에는 <mark>FOIP</mark>, 자유롭고 열린 인도·태평양이 나와요.</p></div><div class="ln B" data-i="21"><b>도윤</b><p>바이든은 인도·태평양 전략과 IPEF, 쿼드, 오커스를 묶었어요. 그리고 트럼프 2기는 미국 우선과 관세예요. 그래서 매력이 약해졌다고 평가해요.</p></div><div class="ln A" data-i="22"><b>하나</b><p>FOIP는 미국과 일본이 함께 쓰는 구상이에요. 항행의 자유와 법치를 내세우는데, 중국을 견제하는 성격이 있어요.</p></div><div class="ln B" data-i="23"><b>도윤</b><p>반대편에는 중국의 <mark>일대일로</mark>가 있어요. 육상 실크로드인 일대, 바다 실크로드인 일로를 합친 이름이에요. 인프라 투자를 해 주는 건데, 빌려준 돈을 못 갚으면 끌려간다는 <mark>부채의 덫</mark> 논쟁이 있어요.</p></div><h2 id="c2">2교시 · 중국의 동아시아 구상</h2><div class="ln A" data-i="24"><b>하나</b><p>중국은 한마디로 "우리 동네 일은 우리 동네 사람끼리, 미국은 빠져"를 원해요.</p></div><div class="ln B" data-i="25"><b>도윤</b><p>중국이 생각하는 동아시아는 지리적 개념이에요. 한중일에 아세안을 더한 범위죠. 바깥 나라가 끼어드는 걸 경계해요.</p></div><div class="ln A" data-i="26"><b>하나</b><p>1997년 이후 목표는 이래요. 경제로는 안정된 주변 시장을 얻고, 전략으로는 미국 패권을 견제하고 <mark>다극화</mark>를 만드는 거예요. 다극화는 힘센 나라가 한 곳이 아니라 여러 곳인 세상이에요.</p></div><div class="ln B" data-i="27"><b>도윤</b><p>외교 구호를 보면 중국이 점점 당당해지는 게 보여요. 덩샤오핑은 <mark>도광양회</mark>, 빛을 감추고 힘을 기르자고 했어요. 힘 없는 신입생이 조용히 실력부터 키우는 거죠.</p></div><div class="ln A" data-i="28"><b>하나</b><p>장쩌민은 <mark>유소작위</mark>, 할 일은 한다는 뜻이에요. 후진타오는 <mark>화평굴기</mark>, 평화롭게 우뚝 서겠다는 뜻이에요. 시진핑은 <mark>주동작위</mark>와 <mark>분발유위</mark>, 주도적으로 나서서 규칙을 만들겠다는 거예요.</p></div><div class="ln B" data-i="29"><b>도윤</b><p>수단은 당근과 채찍이에요. 당근은 매력 공세예요. FTA와 시장, 인프라를 주고, 1997년에는 위안화 평가절하를 참았어요. 중국에게 FTA는 주도권과 자원을 얻는 부수 효과가 목적이에요.</p></div><div class="ln A" data-i="30"><b>하나</b><p>채찍은 남중국해 진출과 사드 경제보복이에요. 그리고 거칠게 나서는 <mark>전랑 외교</mark>, 늑대 전사 외교라는 논란도 있어요.</p></div><div class="ln B" data-i="31"><b>도윤</b><p>미국 모델의 대안도 내놓아요. 워싱턴 컨센서스는 자유시장과 민주주의에 조건을 달아 지원해요. 반면 <mark>베이징 컨센서스</mark>는 권위주의 체제 아래서 시장경제를 키워요. 내정에 간섭하지 않고, 조건 없이 지원하고요.</p></div><div class="ln A" data-i="32"><b>하나</b><p>이 개념은 2004년에 라모가 처음 정리했어요. 골드만삭스 고문이면서 칭화대 겸직교수였던 사람이에요.</p></div><div class="ln B" data-i="33"><b>도윤</b><p>토론 쟁점은 이거예요. 부유해지면 민주화될까, 아니면 부유하면서 권위적일 수도 있을까?</p></div><div class="ln A" data-i="34"><b>하나</b><p><mark>신형대국관계</mark>도 나와요. 충돌하지 말고, 서로의 핵심 이익, 예를 들어 대만 문제를 존중하자는 거예요. 서로 선을 넘지 말자는 약속이죠.</p></div><div class="ln B" data-i="35"><b>도윤</b><p><mark>대중화 유가문화권</mark>은 유교의 말, 덕치와 조화로 질서를 설명하는 방식이고요, <mark>선이후난</mark>은 쉬운 것부터 하고 어려운 건 나중에 하자는 협력 방식이에요. 숙제를 쉬운 문제부터 푸는 것과 같아요.</p></div><h2 id="c3">3교시 · 일본과 한국의 구상</h2><div class="ln A" data-i="36"><b>하나</b><p>일본은 지도를 점점 넓혀서 중국을 견제했어요. 한국은 상황에 따라 지도가 자주 바뀌었고요.</p></div><div class="ln B" data-i="37"><b>도윤</b><p>일본의 지도는 이렇게 변했어요. 1990년대에는 동아시아, 2000년대에는 EAS로 확대된 동아시아, 2010년대부터는 인도·태평양이에요.</p></div><div class="ln A" data-i="38"><b>하나</b><p>계기는 <mark>차이나 쇼크</mark>예요. 중국이 아세안과 먼저 FTA를 맺으며 앞서가자, 일본도 매력 외교로 대응했어요.</p></div><div class="ln B" data-i="39"><b>도윤</b><p>일본의 전략 키워드는 이래요. <mark>열린 지역주의</mark>, 호주와 인도, 미국까지 문을 열어 두자는 거예요. <mark>기능적 접근</mark>, 정치 통합 말고 FTA와 금융 협력부터 하자는 거예요. <mark>연성균형</mark>, 군사력 말고 매력과 비전으로 힘의 균형을 맞추자는 거예요.</p></div><div class="ln A" data-i="40"><b>하나</b><p>총리별로 보면 고이즈미는 "함께 걷고 함께 나아가는" 공동체를 말했어요. 하토야마는 우애에 바탕한 동아시아공동체를 내세웠지만, 후텐마 기지 문제로 단명했고 구체성이 부족하다는 비판을 받았어요.</p></div><div class="ln B" data-i="41"><b>도윤</b><p>아베는 <mark>자유와 번영의 호</mark>, 민주주의 안보 다이아몬드를 거쳐 2016년에 FOIP를 내놓아요. 기시다 이후에도 2023년 새 계획으로 이어졌고, 다카이치도 계승해요.</p></div><div class="ln A" data-i="42"><b>하나</b><p>걸림돌은 네 가지예요. 과거사와 우경화, 중일 패권경쟁, 미국의 견제, 농업 같은 국내 정치예요.</p></div><div class="ln B" data-i="43"><b>도윤</b><p>소프트파워 평가도 갈려요. 자기중심적이다, 이미지와 메시지가 어긋난다, 제국의 기억이 남아 있다는 평가가 있어요. 동남아에서는 신뢰가 높은데 한국과 중국에서는 불신이 커요.</p></div><div class="ln A" data-i="44"><b>하나</b><p>한국은 지역 이름부터 바뀌었어요. 냉전기에는 아시아태평양, 탈냉전기에는 동북아, 1997년 이후는 동아시아, 2022년에는 인도·태평양이에요.</p></div><div class="ln B" data-i="45"><b>도윤</b><p>정부별 구상은 이렇게 연결해 외우세요. 노태우는 북방정책, 김대중은 아세안 플러스 쓰리와 동아시아공동체, 노무현은 동북아 중심국가와 균형자론이에요.</p></div><div class="ln A" data-i="46"><b>하나</b><p>이명박은 신아시아 외교, 박근혜는 동북아평화협력구상, 문재인은 동북아플러스 책임공동체와 신남방·신북방이에요. 윤석열은 인도·태평양 전략, 이재명은 국익 중심 실용외교예요.</p></div><div class="ln B" data-i="47"><b>도윤</b><p>동아시아를 보는 세 유형도 있어요. 경제발전 유형, 서구와 소련 모두를 넘는 대안 유형, 그리고 아세안 플러스 쓰리 공동체 유형이에요.</p></div><div class="ln A" data-i="48"><b>하나</b><p>한국의 제약은 미국을 빼기 곤란하고, 북한이 빠져 있고, 동남아 관심이 줄었다는 점이에요. 과제는 정권이 바뀌어도 이어지는 초당적 지역전략이에요.</p></div><div class="ln B" data-i="49"><b>도윤</b><p>하나 더요. 일본은 서구에 동화하려 할 때는 <mark>탈아입구</mark>, 서구에 배제되어 저항할 때는 <mark>대동아공영권</mark> 같은 비전을 내놓았어요. 1주차에 나온 내용이에요.</p></div><h2 id="c4">마무리</h2><div class="ln A" data-i="50"><b>하나</b><p>정리할게요. 동아시아는 지역화는 강하고 지역주의는 약해요.</p></div><div class="ln B" data-i="51"><b>도윤</b><p>미국은 자유, 중국은 미국 없는 동네, 일본은 넓혀 가는 지도, 한국은 자주 바뀐 지도예요. 오늘도 수고하셨어요.</p></div>
+</main>
+<div class="player"><div class="pin">
+<div class="cur" id="cur"></div>
+<div class="row"><input id="seek" type="range" min="0" value="0" step="1" aria-label="진행 위치"><span class="pos" id="pos"></span></div>
+<div class="row btns"><button id="pch" aria-label="이전 장">⏮</button><button id="prev" aria-label="이전 줄">◀</button><button id="pp" class="main">▶ 재생</button><button id="next" aria-label="다음 줄">▶︎|</button><button id="nch" aria-label="다음 장">⏭</button><select id="rate" aria-label="재생 속도"><option value="0.8">0.8배</option><option value="0.9">0.9배</option><option value="1" selected>1배</option><option value="1.15">1.15배</option><option value="1.3">1.3배</option></select></div>
+<details><summary>목소리 설정</summary><label>하나 <select id="vA"></select></label><label>도윤 <select id="vB"></select></label></details>
+</div></div>
+<script>window.__RADIO__={"week": 6, "chapters": ["오프닝", "1교시 · 동아시아 지역주의와 미국", "2교시 · 중국의 동아시아 구상", "3교시 · 일본과 한국의 구상", "마무리"], "lines": [{"s": "A", "t": "안녕하세요, 동북아 공부 라디오의 하나입니다. 오늘은 6주차, 동아시아, 누가 어떤 동네를 만들까예요.", "c": 0}, {"s": "B", "t": "안녕하세요, 도윤입니다. 이번 주의 질문은 이거예요. 미국·중국·일본·한국은 각각 어떤 동아시아를 원할까?", "c": 0}, {"s": "A", "t": "쉽게 말해서, 같은 동네에 모임을 만들려는데 회원 범위와 반장 자리를 두고 다투는 이야기예요.", "c": 0}, {"s": "B", "t": "수업은 세 칸이에요. 1교시는 지역주의와 미국, 2교시는 중국의 구상, 3교시는 일본과 한국의 구상이에요.", "c": 0}, {"s": "A", "t": "먼저 협력이 어떻게 커졌는지 연표로 훑어볼게요. 1989년에 에이펙이 출범해요. 아시아와 태평양을 함께 묶은 모임이에요.", "c": 1}, {"s": "B", "t": "1990년에는 말레이시아의 마하티르 총리가 동아시아경제그룹, 이이에이지를 제안해요. 쉽게 말하면 미국을 뺀 아시아 모임인데, 미국이 반대해서 좌절돼요.", "c": 1}, {"s": "A", "t": "큰 전환점은 1997년 외환위기예요. 나라들이 갑자기 달러가 부족해져서 휘청했어요. 일본이 아시아통화기금, 에이엠에프를 만들자고 했지만 이것도 좌절돼요.", "c": 1}, {"s": "B", "t": "대신 아세안 플러스 쓰리가 출범해요. 동남아 열 나라에 한국·중국·일본 세 나라를 더한 모임이에요.", "c": 1}, {"s": "A", "t": "2000년에는 치앙마이 이니셔티브가 나와요. 급할 때 외화를 서로 빌려주겠다는 약속이에요. 반 친구들이 용돈이 떨어질 때를 대비해서 비상금을 같이 모아 두는 것과 비슷해요.", "c": 1}, {"s": "B", "t": "2005년에는 동아시아정상회의, 줄여서 이에이에스가 출범하고요, 인도와 호주, 뉴질랜드까지 들어와요. 2022년에는 알셉, 곧 RCEP이 발효돼요.", "c": 1}, {"s": "A", "t": "그런데 결론은 이거예요. 겉은 넓어졌지만 아직 진짜 공동체는 아니에요. 중국과 일본이 주도권을 두고 다투기 때문이에요.", "c": 1}, {"s": "B", "t": "공동체가 되려면 두 가지가 필요해요. 지역화와 지역주의예요. 헷갈리기 쉬우니까 비유로 갈게요.", "c": 1}, {"s": "A", "t": "지역화는 시장과 기업이 알아서 이어지는 거예요. 우리 동네 가게들끼리 자연스럽게 물건을 주고받는 모습이죠. 동아시아는 여기가 강해요. 공장과 무역이 촘촘히 연결돼 있거든요.", "c": 1}, {"s": "B", "t": "지역주의는 나라들이 제도와 규칙, 소속감을 일부러 만드는 거예요. 동네 주민회를 만들고 회칙을 정하는 거죠. 동아시아는 여기가 약해요.", "c": 1}, {"s": "A", "t": "여기에 인식공동체가 더해져요. 국경을 넘어 지식과 가치를 공유하는 전문가 네트워크예요. 다른 나라 학자들이 같은 문제를 같은 방식으로 고민하면서 생각을 맞춰 가는 거예요.", "c": 1}, {"s": "B", "t": "경쟁의 본질은 두 가지예요. 하나는 지역 아키텍처 경쟁, 어떤 범위와 규범과 제도로 지역을 지을지를 다투는 거예요. 건축 설계도를 두고 싸우는 모습이에요.", "c": 1}, {"s": "A", "t": "다른 하나는 매력 경쟁, 곧 소프트파워예요. 강제나 돈이 아니라 매력으로 원하는 걸 얻는 힘이에요. 인기 많은 친구 주위에 사람들이 모이는 것과 같아요.", "c": 1}, {"s": "B", "t": "이제 미국의 설계도예요. 키워드는 자유예요. 냉전기에는 공산권과 구분해서 자유세계라고 불렀어요.", "c": 1}, {"s": "A", "t": "클린턴 시기에는 워싱턴 컨센서스예요. 컨센서스는 \"다 같이 합의한 처방\"이라는 뜻이에요. 시장을 열고, 공기업을 민영화하고, 규제를 푸는 처방이에요. 1989년에 국제경제연구소의 존 윌리엄슨이 중남미를 위한 열 가지 처방으로 제시했어요.", "c": 1}, {"s": "B", "t": "부시 시기에는 민주주의 확산이에요. 민주국가끼리는 전쟁을 안 한다는 생각이에요.", "c": 1}, {"s": "A", "t": "오바마는 아시아 재균형, 영어로 피벗이에요. 그리고 티피피를 추진했어요. 트럼프 1기에는 FOIP, 자유롭고 열린 인도·태평양이 나와요.", "c": 1}, {"s": "B", "t": "바이든은 인도·태평양 전략과 아이펙, 쿼드, 오커스를 묶었어요. 그리고 트럼프 2기는 미국 우선과 관세예요. 그래서 매력이 약해졌다고 평가해요.", "c": 1}, {"s": "A", "t": "FOIP는 미국과 일본이 함께 쓰는 구상이에요. 항행의 자유와 법치를 내세우는데, 중국을 견제하는 성격이 있어요.", "c": 1}, {"s": "B", "t": "반대편에는 중국의 일대일로가 있어요. 육상 실크로드인 일대, 바다 실크로드인 일로를 합친 이름이에요. 인프라 투자를 해 주는 건데, 빌려준 돈을 못 갚으면 끌려간다는 부채의 덫 논쟁이 있어요.", "c": 1}, {"s": "A", "t": "중국은 한마디로 \"우리 동네 일은 우리 동네 사람끼리, 미국은 빠져\"를 원해요.", "c": 2}, {"s": "B", "t": "중국이 생각하는 동아시아는 지리적 개념이에요. 한중일에 아세안을 더한 범위죠. 바깥 나라가 끼어드는 걸 경계해요.", "c": 2}, {"s": "A", "t": "1997년 이후 목표는 이래요. 경제로는 안정된 주변 시장을 얻고, 전략으로는 미국 패권을 견제하고 다극화를 만드는 거예요. 다극화는 힘센 나라가 한 곳이 아니라 여러 곳인 세상이에요.", "c": 2}, {"s": "B", "t": "외교 구호를 보면 중국이 점점 당당해지는 게 보여요. 덩샤오핑은 도광양회, 빛을 감추고 힘을 기르자고 했어요. 힘 없는 신입생이 조용히 실력부터 키우는 거죠.", "c": 2}, {"s": "A", "t": "장쩌민은 유소작위, 할 일은 한다는 뜻이에요. 후진타오는 화평굴기, 평화롭게 우뚝 서겠다는 뜻이에요. 시진핑은 주동작위와 분발유위, 주도적으로 나서서 규칙을 만들겠다는 거예요.", "c": 2}, {"s": "B", "t": "수단은 당근과 채찍이에요. 당근은 매력 공세예요. FTA와 시장, 인프라를 주고, 1997년에는 위안화 평가절하를 참았어요. 중국에게 FTA는 주도권과 자원을 얻는 부수 효과가 목적이에요.", "c": 2}, {"s": "A", "t": "채찍은 남중국해 진출과 사드 경제보복이에요. 그리고 거칠게 나서는 전랑 외교, 늑대 전사 외교라는 논란도 있어요.", "c": 2}, {"s": "B", "t": "미국 모델의 대안도 내놓아요. 워싱턴 컨센서스는 자유시장과 민주주의에 조건을 달아 지원해요. 반면 베이징 컨센서스는 권위주의 체제 아래서 시장경제를 키워요. 내정에 간섭하지 않고, 조건 없이 지원하고요.", "c": 2}, {"s": "A", "t": "이 개념은 2004년에 라모가 처음 정리했어요. 골드만삭스 고문이면서 칭화대 겸직교수였던 사람이에요.", "c": 2}, {"s": "B", "t": "토론 쟁점은 이거예요. 부유해지면 민주화될까, 아니면 부유하면서 권위적일 수도 있을까?", "c": 2}, {"s": "A", "t": "신형대국관계도 나와요. 충돌하지 말고, 서로의 핵심 이익, 예를 들어 대만 문제를 존중하자는 거예요. 서로 선을 넘지 말자는 약속이죠.", "c": 2}, {"s": "B", "t": "대중화 유가문화권은 유교의 말, 덕치와 조화로 질서를 설명하는 방식이고요, 선이후난은 쉬운 것부터 하고 어려운 건 나중에 하자는 협력 방식이에요. 숙제를 쉬운 문제부터 푸는 것과 같아요.", "c": 2}, {"s": "A", "t": "일본은 지도를 점점 넓혀서 중국을 견제했어요. 한국은 상황에 따라 지도가 자주 바뀌었고요.", "c": 3}, {"s": "B", "t": "일본의 지도는 이렇게 변했어요. 1990년대에는 동아시아, 2000년대에는 EAS로 확대된 동아시아, 2010년대부터는 인도·태평양이에요.", "c": 3}, {"s": "A", "t": "계기는 차이나 쇼크예요. 중국이 아세안과 먼저 FTA를 맺으며 앞서가자, 일본도 매력 외교로 대응했어요.", "c": 3}, {"s": "B", "t": "일본의 전략 키워드는 이래요. 열린 지역주의, 호주와 인도, 미국까지 문을 열어 두자는 거예요. 기능적 접근, 정치 통합 말고 FTA와 금융 협력부터 하자는 거예요. 연성균형, 군사력 말고 매력과 비전으로 힘의 균형을 맞추자는 거예요.", "c": 3}, {"s": "A", "t": "총리별로 보면 고이즈미는 \"함께 걷고 함께 나아가는\" 공동체를 말했어요. 하토야마는 우애에 바탕한 동아시아공동체를 내세웠지만, 후텐마 기지 문제로 단명했고 구체성이 부족하다는 비판을 받았어요.", "c": 3}, {"s": "B", "t": "아베는 자유와 번영의 호, 민주주의 안보 다이아몬드를 거쳐 2016년에 FOIP를 내놓아요. 기시다 이후에도 2023년 새 계획으로 이어졌고, 다카이치도 계승해요.", "c": 3}, {"s": "A", "t": "걸림돌은 네 가지예요. 과거사와 우경화, 중일 패권경쟁, 미국의 견제, 농업 같은 국내 정치예요.", "c": 3}, {"s": "B", "t": "소프트파워 평가도 갈려요. 자기중심적이다, 이미지와 메시지가 어긋난다, 제국의 기억이 남아 있다는 평가가 있어요. 동남아에서는 신뢰가 높은데 한국과 중국에서는 불신이 커요.", "c": 3}, {"s": "A", "t": "한국은 지역 이름부터 바뀌었어요. 냉전기에는 아시아태평양, 탈냉전기에는 동북아, 1997년 이후는 동아시아, 2022년에는 인도·태평양이에요.", "c": 3}, {"s": "B", "t": "정부별 구상은 이렇게 연결해 외우세요. 노태우는 북방정책, 김대중은 아세안 플러스 쓰리와 동아시아공동체, 노무현은 동북아 중심국가와 균형자론이에요.", "c": 3}, {"s": "A", "t": "이명박은 신아시아 외교, 박근혜는 동북아평화협력구상, 문재인은 동북아플러스 책임공동체와 신남방·신북방이에요. 윤석열은 인도·태평양 전략, 이재명은 국익 중심 실용외교예요.", "c": 3}, {"s": "B", "t": "동아시아를 보는 세 유형도 있어요. 경제발전 유형, 서구와 소련 모두를 넘는 대안 유형, 그리고 아세안 플러스 쓰리 공동체 유형이에요.", "c": 3}, {"s": "A", "t": "한국의 제약은 미국을 빼기 곤란하고, 북한이 빠져 있고, 동남아 관심이 줄었다는 점이에요. 과제는 정권이 바뀌어도 이어지는 초당적 지역전략이에요.", "c": 3}, {"s": "B", "t": "하나 더요. 일본은 서구에 동화하려 할 때는 탈아입구, 서구에 배제되어 저항할 때는 대동아공영권 같은 비전을 내놓았어요. 1주차에 나온 내용이에요.", "c": 3}, {"s": "A", "t": "정리할게요. 동아시아는 지역화는 강하고 지역주의는 약해요.", "c": 4}, {"s": "B", "t": "미국은 자유, 중국은 미국 없는 동네, 일본은 넓혀 가는 지도, 한국은 자주 바뀐 지도예요. 오늘도 수고하셨어요.", "c": 4}]};</script><script>
+(function(){
+var D=window.__RADIO__, L=D.lines, CH=D.chapters, KEY='radio'+D.week;
+var AU=null,T=null;
+var synth=window.speechSynthesis, ok=!!(synth&&window.SpeechSynthesisUtterance);
+var idx=0, playing=false, tok=0, rate=1, vA='', vB='', wake=null;
+var $=function(s){return document.querySelector(s)};
+var els=[].slice.call(document.querySelectorAll('.ln'));
+var PR=[["ASEAN+3", "아세안 플러스 쓰리"], ["ASEAN", "아세안"], ["CPTPP", "씨피티피피"], ["RCEP", "알셉"], ["CMIM", "씨엠아이엠"], ["AMRO", "암로"], ["ERPD", "이알피디"], ["SCPA", "에스씨피에이"], ["IPEF", "아이펙"], ["FORGE", "포지"], ["CHIP4", "칩 포"], ["APEC", "에이펙"], ["WTO", "더블유티오"], ["GDP", "지디피"], ["IMF", "아이엠에프"], ["FTA", "에프티에이"], ["EPA", "이피에이"], ["TPP", "티피피"], ["CMI", "씨엠아이"], ["EAS", "이에이에스"], ["APT", "에이피티"], ["FOIP", "포입"], ["EAEG", "이이에이지"], ["EAEC", "이이에이씨"], ["AMF", "에이엠에프"], ["ARF", "에이알에프"], ["ASEM", "아셈"], ["ACD", "에이씨디"], ["TAC", "티에이씨"], ["SCO", "에스씨오"], ["EPG", "이피지"], ["AOIP", "에이오아이피"], ["APC", "에이피씨"], ["AEC", "에이이씨"], ["AUKUS", "오커스"], ["ADMM", "에이디엠엠"], ["ADB", "에이디비"], ["AIIB", "에이아이아이비"], ["TCS", "티씨에스"], ["OTT", "오티티"], ["SNS", "에스엔에스"], ["PKO", "피케이오"], ["NSC", "엔에스씨"], ["ODA", "오디에이"], ["GSOMIA", "지소미아"], ["GCAP", "지캡"], ["JJOC", "제이제이오씨"], ["GPR", "지피알"], ["VER", "브이이알"], ["SII", "에스아이아이"], ["GATT", "가트"], ["OECD", "오이씨디"], ["KEDO", "케도"], ["BTS", "비티에스"], ["BRI", "비알아이"], ["QI", "큐아이"], ["G20", "지 이십"], ["G7", "지 칠"], ["EU", "이유"]];
+function say(t){PR.forEach(function(p){t=t.split(p[0]).join(p[1])});return t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({i:idx,r:rate,a:vA,b:vB}))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.i>=0&&o.i<L.length)idx=o.i;if(o.r)rate=o.r;vA=o.a||'';vB=o.b||''}catch(e){}}
+function koVoices(){return ok?synth.getVoices().filter(function(v){return /^ko/i.test(v.lang)}):[]}
+function fillVoices(){
+  var vs=koVoices(), a=$('#vA'), b=$('#vB');
+  [a,b].forEach(function(s){s.innerHTML='';var o=document.createElement('option');o.value='';o.textContent='기본 목소리';s.appendChild(o);
+    vs.forEach(function(v){var o=document.createElement('option');o.value=v.name;o.textContent=v.name;s.appendChild(o)})});
+  if(vs.length>1){ if(!vA)vA=vs[0].name; if(!vB)vB=vs[1].name }
+  a.value=vA; b.value=vB;
+}
+function voice(n){if(!n)return null;var vs=koVoices();for(var i=0;i<vs.length;i++)if(vs[i].name===n)return vs[i];return null}
+function mark(i){
+  els.forEach(function(e,k){e.classList.toggle('on',k===i)});
+  var cur=L[i];
+  $('#cur').textContent=(cur.s==='A'?'하나':'도윤')+' · '+CH[cur.c];
+  $('#pos').textContent=(i+1)+' / '+L.length;
+  $('#seek').value=i;
+  els[i].scrollIntoView({block:'center',behavior:'smooth'});
+}
+function speak(i){
+  if(i>=L.length){stop(true);return}
+  idx=i; mark(i); save();
+  var my=tok, l=L[i];
+  var u=new SpeechSynthesisUtterance(say(l.t));
+  u.lang='ko-KR'; u.rate=rate; u.pitch=(l.s==='A')?1.12:0.88;
+  var v=voice(l.s==='A'?vA:vB); if(v){u.voice=v; u.lang=v.lang; if(vA&&vB&&vA!==vB)u.pitch=1}
+  u.onend=function(){ if(my===tok&&playing) speak(i+1) };
+  u.onerror=function(e){ if(my!==tok)return; if(e&&(e.error==='interrupted'||e.error==='canceled'))return; if(playing)setTimeout(function(){if(my===tok&&playing)speak(i+1)},200) };
+  synth.speak(u);
+}
+function lock(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}else if(!on&&wake){wake.release();wake=null}}catch(e){}}
+function play(){ if(AU){AU.playbackRate=rate;playing=true;$('#pp').textContent='⏸ 일시정지';lock(true);AU.play();return} if(!ok)return; tok++; synth.cancel(); playing=true; $('#pp').textContent='⏸ 일시정지'; lock(true); speak(idx) }
+function pause(){ if(AU){playing=false;AU.pause();$('#pp').textContent='▶ 재생';lock(false);return} tok++; playing=false; if(ok)synth.cancel(); $('#pp').textContent='▶ 재생'; lock(false) }
+function stop(done){ pause(); if(done){idx=0;mark(0);save()} }
+function go(i){ i=Math.max(0,Math.min(L.length-1,i)); idx=i; mark(i); save(); if(AU){AU.currentTime=T[i]+0.02;return} if(playing){tok++;synth.cancel();speak(i)} }
+function chStart(c){for(var i=0;i<L.length;i++)if(L[i].c===c)return i;return 0}
+function curCh(){return L[idx].c}
+load();
+els.forEach(function(e,k){e.addEventListener('click',function(){go(k);if(!playing)play()})});
+var chs=$('#chs');
+CH.forEach(function(t,c){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',function(){go(chStart(c))});chs.appendChild(b)});
+var seek=$('#seek'); seek.max=L.length-1; seek.addEventListener('input',function(){go(+seek.value)});
+$('#pp').addEventListener('click',function(){playing?pause():play()});
+$('#prev').addEventListener('click',function(){go(idx-1)});
+$('#next').addEventListener('click',function(){go(idx+1)});
+$('#pch').addEventListener('click',function(){var c=curCh();go(idx>chStart(c)?chStart(c):chStart(Math.max(0,c-1)))});
+$('#nch').addEventListener('click',function(){go(chStart(Math.min(CH.length-1,curCh()+1)))});
+var rs=$('#rate'); rs.value=String(rate); if(rs.value!==String(rate)){rs.value='1';rate=1}
+rs.addEventListener('change',function(){rate=+rs.value;save();if(AU){AU.playbackRate=rate;return}if(playing){tok++;synth.cancel();speak(idx)}});
+$('#vA').addEventListener('change',function(e){vA=e.target.value;save();if(playing){tok++;synth.cancel();speak(idx)}});
+$('#vB').addEventListener('change',function(e){vB=e.target.value;save();if(playing){tok++;synth.cancel();speak(idx)}});
+if(!ok){$('#warn').hidden=false;$('#warn').textContent='이 브라우저는 음성 재생을 지원하지 않아요. 아래 대본을 읽으며 공부해 주세요.';document.querySelector('.player').hidden=true}
+else{
+  fillVoices(); if(synth.addEventListener)synth.addEventListener('voiceschanged',fillVoices);
+  setTimeout(function(){fillVoices(); if(!AU&&!koVoices().length){$('#warn').hidden=false;$('#warn').textContent='한국어 음성을 찾지 못했어요. 기본 음성으로 재생을 시도하니, 소리가 이상하면 기기의 한국어 음성을 설치해 주세요.'}},1500);
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&playing&&wake===null)lock(true)});
+function useAudio(j){
+  T=j.t; var a=new Audio('./audio/radio'+D.week+'.mp3'); a.preload='metadata';
+  if(ok){tok++;synth.cancel()} playing=false; $('#pp').textContent='▶ 재생';
+  AU=a; a.playbackRate=rate;
+  a.addEventListener('loadedmetadata',function(){a.currentTime=T[idx]||0});
+  a.addEventListener('timeupdate',function(){
+    var t=a.currentTime,k=idx;
+    if(!(t>=T[k]&&(k+1>=T.length||t<T[k+1]))){k=0;for(var i=0;i<T.length;i++){if(T[i]<=t+0.01)k=i;else break}}
+    if(k!==idx){idx=k;mark(k);save()}
+  });
+  a.addEventListener('ended',function(){stop(true);a.currentTime=0});
+  a.addEventListener('error',function(){AU=null;T=null;playing=false;$('#pp').textContent='▶ 재생'});
+  document.querySelector('.player').hidden=false; $('#warn').hidden=true;
+  var dt=document.querySelector('details'); if(dt)dt.hidden=true;
+  var n=document.getElementById('mode'); if(n)n.textContent='녹음된 음성으로 재생해요.';
+}
+if(window.fetch){fetch('./audio/radio'+D.week+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.t||j.t.length!==L.length)throw 0;useAudio(j)}).catch(function(){})}
+mark(idx);
+})();
+</script></body></html>
