@@ -6,3 +6,6 @@
   - 준비: `pip install edge-tts mutagen` (ffmpeg가 있으면 더 정확, 권장)
   - 목소리: 하나 `ko-KR-SunHiNeural`, 도윤 `ko-KR-InJoonNeural` (파일 맨 위에서 변경)
 - 생성된 mp3·json을 저장소에 올리면 페이지가 자동으로 녹음 음성을 재생합니다.
+
+## 윈도우에서 한 번에 실행
+`make_audio.bat`을 더블클릭하면 설치부터 mp3 생성까지 자동으로 합니다(파이썬 필요). 결과는 `notes/audio/`.
