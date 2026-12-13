@@ -155,7 +155,7 @@ def spoken(t):
 def build(week, title, src, out):
     chapters, lines = parse(src)
     chars=sum(len(spoken(t)) for _,t,_ in lines)
-    mins=max(1,round(chars/270))
+    mins=max(1,round(chars/335))
     data={'week':week,'chapters':chapters,'lines':[{'s':s,'t':spoken(t),'c':c} for s,t,c in lines]}
     body=''
     cur=-1
